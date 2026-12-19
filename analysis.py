@@ -18,9 +18,9 @@ def factors():
               "月均分组收益", " ".join(f"{mean(groups[f,i]):.2%}" for i in range(1,6)))
 
 
-def attribution(nav):
+def attribution(nav, coefficients="coefficients.csv"):
     keys = ["截距","BP","SIZE","VOL","改善"]
-    coeff = {(r["model"],r["date"]):r for r in records("coefficients.csv")}
+    coeff = {(r["model"],r["date"]):r for r in records(coefficients)}
     expo = {(r["模型"],r["date"]):r for r in records("exposures.csv")}
     dates = list(nav)
     prev = {d:nav[p][0] for p,d in zip(dates,dates[1:])}

@@ -10,16 +10,16 @@ LARGE, SMALL = '次日及前28至7留75%', '次日及前28至7留25%'
 CAPITAL = 10_000_000.
 
 def read(name):
-    opener = gzip.open if name.endswith('.gz') else open
+    opener = gzip.open if str(name).endswith('.gz') else open
     with opener(P/name,'rt',encoding='utf-8-sig',newline='') as f:
         rows=csv.reader(f)
         next(rows)
         yield from rows
 
 """从每月的 40 只筛选记录重建目标名单，不依赖 pandas 或排序文件。"""
-def rebuild():
+def rebuild(screen='screen.csv'):
     groups=defaultdict(lambda:defaultdict(list))
-    for code,d,signal,rank,base,tiny,valid,pb,imp,entry,cash in read('screen.csv'):
+    for code,d,signal,rank,base,tiny,valid,pb,imp,entry,cash in read(screen):
         assert signal<d
         groups[d][tiny=='True'].append((code,int(rank),base=='True',valid=='True',
                           float(pb or 0),float(imp or 0),entry=='True',float(cash or 0)))
@@ -69,11 +69,11 @@ def rebuild():
     return result
 
 
-def load():
+def load(screen='screen.csv'):
     global days, cal, goals, prices, tape
     cal={r[0]:tuple(map(float,r[1:])) for r in read('calendar.csv')}
     days=list(cal)
-    goals=rebuild()
+    goals=rebuild(screen)
     prices=defaultdict(dict)
     for d,c,p,prior,amt,adv,buy,sell,st,gone in read('market.csv.gz'):
         prices[d][c]=(float(p),float(prior),min(float(amt),float(adv))*.05,int(buy),int(sell),int(st),int(gone))

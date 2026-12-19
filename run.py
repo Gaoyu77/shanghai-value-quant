@@ -13,13 +13,13 @@ MATCH = "行业市值PB匹配"
 
 
 def records(name):
-    opener = e.gzip.open if name.endswith(".gz") else open
+    opener = e.gzip.open if str(name).endswith(".gz") else open
     with opener(DATA / name, "rt", encoding="utf-8-sig", newline="") as f:
         yield from csv.DictReader(f)
 
 
-def load_peers():
-    for row in records("matched.csv.gz"):
+def load_peers(matched="matched.csv.gz"):
+    for row in records(matched):
         key = row["start_year"], MATCH
         e.goals[key].setdefault(row["date"], {})[row["code"]] = float(row["target_weight"])
     for row in records("market_extra.csv.gz"):
@@ -46,9 +46,9 @@ def summary(values):
     return nav[-1]/nav[0]-1, (nav[-1]/nav[0])**(1/years)-1, vol, statistics.mean(r)*252/vol, mdd
 
 
-def main():
-    e.load()
-    load_peers()
+def main(screen="screen.csv", matched="matched.csv.gz"):
+    e.load(screen)
+    load_peers(matched)
     OUT.mkdir(exist_ok=True)
     curves = {}
     for name, method in [("价值优选", e.SHORT), ("匹配基准", MATCH), ("月首对照", e.BASE)]:
@@ -76,5 +76,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

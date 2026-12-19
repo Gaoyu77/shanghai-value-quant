@@ -18,10 +18,12 @@ def assignment(a,b):
     i,j=linear_sum_assignment(cost)
     return b.iloc[j].reset_index(drop=True)
 
-def main():
-    pools = pd.read_csv(DATA/"peers.csv")
+def main(pools=None, screen="screen.csv"):
+    if pools is None:
+        pools = pd.read_csv(DATA/"peers.csv")
+    output = []
     ref = pd.read_csv(DATA/"matched.csv.gz",dtype={"start_year":str})
-    goals = e.rebuild()
+    goals = e.rebuild(screen)
     total = 0
     months = {d:g.sort_values(["rank","code"]) for d,g in pools.groupby("date")}
     for key,history in ref.groupby("start_year"):
@@ -37,10 +39,12 @@ def main():
                     result[dst] = weights[src]
             assert len(result)==len(expected)==20
             assert all(abs(result[r.code]-r.target_weight)<1e-12 for r in expected.itertuples())
+            output.extend((key,d,c,w) for c,w in result.items())
             old = set(result)
             total += len(old)
     assert total==12600
     print("行业、市值与 PB 逐席匹配通过", total)
+    return pd.DataFrame(output,columns=["start_year","date","code","target_weight"])
 
 
 if __name__=="__main__":
