@@ -4,3 +4,4 @@ __pycache__/
 results/
 replayed.csv
 .env
+node_modules/

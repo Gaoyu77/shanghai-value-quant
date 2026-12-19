@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>沪市价值优选策略 · 量化课程项目</title>
+  <link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="#home"
+          ><svg width="35" height="35" viewBox="0 0 36 36" fill="#e7bd79">
+            <path d="M1 34V24l7-7v17zm10 0V15l7-7v26zm10 0V11l7-7v30z" />
+            <path d="M0 17 14 3h9L9 17z" fill="white" /></svg
+          >沪市价值优选</a
+        >
+        <nav>
+          <a href="#home" class="active">概览</a
+          ><a href="#performance">业绩表现</a><a href="#calendar">月度收益</a
+          ><a href="#method">投资方法</a><a href="#risk">风险分析</a
+          ><a href="#track">模拟组合</a>
+        </nav>
+        <a class="doc" href="#files"
+          ><svg
+            width="15"
+            height="17"
+            viewBox="0 0 16 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          >
+            <path d="M2 1h8l4 4v12H2zM9 1v5h5M5 9h6m-6 4h6" /></svg
+          >研究资料</a
+        >
+      </div>
+    </header>
+    <div id="home" class="hero">
+      <div class="wrap">
+        <div class="kicker">券商自营研究　/　沪市 A 股</div>
+        <h1>沪市价值优选策略</h1>
+        <p>低市净率选股，关注盈利改善与春节前仓位管理。</p>
+        <div class="stats">
+          <div>费后年化收益<strong>15.59%</strong></div>
+          <div>累计收益<strong>136.46%</strong></div>
+          <div>最大回撤<strong>14.44%</strong></div>
+          <div>夏普比率<strong>1.083</strong></div>
+        </div>
+        <div class="date">
+          历史回测　2020.12.31 — 2026.12.09　｜　初始资金 1,000 万元
+        </div>
+      </div>
+    </div>
+    <main class="wrap">
+      <section id="performance" class="sheet">
+        <div class="head">
+          <h2>沪市价值优选　回测总览</h2>
+          <span class="eyeline"
+            >2020.12.31 — 2026.12.09　｜　初始资金 1,000 万元</span
+          >
+        </div>
+        <div class="dashboard">
+          <div>
+            <div class="subhead">
+              <h3>单位净值与回撤</h3>
+              <div class="key">
+                <span>价值优选</span><span>沪深300</span><span>策略回撤</span>
+              </div>
+            </div>
+            <svg
+              id="historyChart"
+              role="img"
+              aria-label="费后净值与沪深300价格指数对比，下图为同一时间轴的策略回撤"
+            ></svg>
+          </div>
+          <aside>
+            <div class="kpi" id="six"></div>
+            <div style="margin-top: 20px">
+              <div class="subhead">
+                <h3>年度收益</h3>
+                <div class="key sq">
+                  <span>价值优选</span><span>沪深300</span>
+                </div>
+              </div>
+              <svg
+                id="barChart"
+                role="img"
+                viewBox="0 0 370 245"
+                aria-label="逐年对比组合收益与沪深300涨跌幅"
+              ></svg>
+            </div>
+          </aside>
+        </div>
+        <div class="sheetfooter">
+          <b>数据来源　沪市价值优选五分钟回测、沪深300 价格指数</b
+          ><span
+            >净值从 1 起算，回撤按每日收盘净值计算。2026 年截至 12 月 9
+            日。</span
+          >
+        </div>
+      </section>
+      <section id="calendar" class="sheet">
+        <div class="head">
+          <h2>沪市价值优选　月度收益热力图</h2>
+          <div class="tabs" id="heatTabs">
+            <button class="on">策略费后</button><button>沪深300</button
+            ><button>收益差</button>
+          </div>
+        </div>
+        <div class="heatkeys">
+          <span id="heatScale"></span><span id="colorKey"></span>
+        </div>
+        <div id="tiles" class="heatmap"></div>
+        <div class="monthinfo" id="monthinfo"></div>
+        <div class="sheetfooter">
+          <b id="monthnote"></b
+          ><span>◥　2026 年截至 12 月 9 日，12 月不计入月度统计。</span>
+        </div>
+      </section>
+      <details id="peek">
+        <summary>区间分析　·　切换回测区间、净值与对照账户</summary>
+        <div class="grid" id="detailsGrid">
+          <article>
+            <div class="row">
+              <h2>业绩走势</h2>
+              <div class="tabs" id="ranges">
+                <button>近一年</button><button>近三年</button
+                ><button>近五年</button><button class="on">全部</button>
+              </div>
+            </div>
+            <div class="legend">
+              <span>沪市价值优选<b id="va"></b></span
+              ><span
+                ><select id="base" aria-label="切换比较基准">
+                  <option value="4">沪深300</option>
+                  <option value="2">匹配基准</option>
+                  <option value="3">月首对照</option></select
+                ><b id="vb"></b
+              ></span>
+            </div>
+            <div class="plot">
+              <canvas
+                id="plot"
+                tabindex="0"
+                aria-label="每日表现，使用左右方向键查看交易日数据"
+              ></canvas>
+              <div class="tip" hidden></div>
+            </div>
+            <div class="row">
+              <div class="modes" id="modes">
+                <button class="on">累计收益</button><button>单位净值</button
+                ><button>回撤</button>
+              </div>
+              <a class="link" href="nav.csv" download>下载净值 ↓</a>
+            </div>
+            <div class="fine" id="note"></div>
+          </article>
+          <article>
+            <h2>分年度收益</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>年度</th>
+                  <th>价值优选</th>
+                  <th>沪深300</th>
+                  <th>收益差</th>
+                </tr>
+              </thead>
+              <tbody id="annual"></tbody>
+            </table>
+            <small
+              >收益差以百分点计。沪深300 采用价格指数，2026 年数据截至 12 月 9
+              日。</small
+            >
+            <p>
+              2025 年组合收益最高。2026 年组合下跌 6.35%，同期指数下跌 13.70%。
+            </p>
+          </article>
+        </div>
+      </details>
+      <section id="method">
+        <h2>投资方法</h2>
+        <div class="trio">
+          <div>
+            <h3><em>01</em>筛选沪市股票</h3>
+            <p>
+              每月末按当时可得的估值、市值与波动数据初排。剔除风险警示等不合格公司，要求年度和最新累计扣非归母净利润为正，年度经营现金流覆盖年度扣非利润。取前
+              40 名进入候选池。
+            </p>
+          </div>
+          <div>
+            <h3><em>02</em>选出 20 只股票</h3>
+            <p>
+              按市值分组，盈利同比改善和低市净率各占一半。仍在前 40
+              名且盈利改善的旧股优先留任，空位从前 30 名补齐。单股目标上限
+              4%，微盘股合计上限 16%。
+            </p>
+          </div>
+          <div>
+            <h3><em>03</em>按计划调仓</h3>
+            <p>
+              次月第二个交易日起分批成交，常态股票目标不超过 80%。距春节 21 至 8
+              个自然日时将目标减半，进入节前 7
+              天后恢复。符合条件的闲置资金用于隔夜逆回购。
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="risk">
+        <h2>收益来源与风险</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>同窗账户</th>
+                <th>累计收益</th>
+                <th>年化收益</th>
+                <th>年化波动</th>
+                <th>最大回撤</th>
+                <th>夏普比率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: #f0f6fb; font-weight: bold">
+                <td>沪市价值优选</td>
+                <td>136.46%</td>
+                <td>15.59%</td>
+                <td>14.97%</td>
+                <td>14.44%</td>
+                <td>1.083</td>
+              </tr>
+              <tr>
+                <td>行业、市值与 PB 匹配</td>
+                <td>129.87%</td>
+                <td>15.05%</td>
+                <td>14.91%</td>
+                <td>14.02%</td>
+                <td>1.053</td>
+              </tr>
+              <tr>
+                <td>同名单月首调仓</td>
+                <td>106.76%</td>
+                <td>13.01%</td>
+                <td>15.30%</td>
+                <td>16.59%</td>
+                <td>0.909</td>
+              </tr>
+              <tr>
+                <td>沪深300 价格指数</td>
+                <td>−23.32%</td>
+                <td>−4.37%</td>
+                <td>18.16%</td>
+                <td>45.60%</td>
+                <td>−0.166</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trio">
+          <div>
+            <h3>盈利改善贡献有多大？</h3>
+            <p>
+              与行业、市值和市净率相近的组合相比，策略年化高约 0.55
+              个百分点，最大回撤也深约 0.42
+              个百分点。盈利改善能否持续带来超额收益，仍需观察。
+            </p>
+          </div>
+          <div>
+            <h3>回撤持续了多久？</h3>
+            <p>
+              2026 年 1 月 26 日至 11 月 26 日，净值由 2.7032 降到 2.3127。12 月
+              9 日仍低于前高
+              12.53%。组合面临小市值风格反转、流动性收缩和节前反弹踏空风险。
+            </p>
+          </div>
+          <div>
+            <h3>交易成本影响多大？</h3>
+            <p>
+              股票持仓贡献 1,821.75 万元，逆回购净收入 32.71
+              万元。佣金及冲击成本共 344.37 万元，产品费 145.53 万元。单边冲击从
+              25 提高到 50 个基点后，年化降至 12.89%。
+            </p>
+          </div>
+        </div>
+        <details>
+          <summary>查看回测假设与跨起点检验</summary>
+          <p>
+            按五分钟行情模拟，单段成交参与率不超过 5%，买卖各收 0.10%
+            佣金，产品年费率
+            1.4%。未另计印花税、过户费和股息税。目标仓位约束下单，价格变动与未完成订单会使实际仓位偏离目标。年化收益按日历天数计算，夏普比率按
+            252 个交易日、无风险利率为零计算。
+          </p>
+          <p>
+            从 2020 至 2023 年的 1 月和 7 月分别独立建仓，八个三年窗口费后年化在
+            14.65% 至 19.17% 之间，中位数
+            16.75%。窗口互有重叠，不能视为八次独立样本外检验。
+          </p>
+        </details>
+      </section>
+      <section id="track">
+        <h2>模拟组合</h2>
+        <div class="pair">
+          <div>
+            <h3>东方财富 Choice　历史交易复核</h3>
+            <p>
+              雪球建仓较晚，长期表现由 Choice 展示。将五分钟成交合并为 2,764
+              笔流水导入后，平台截至 2026 年 12 月 18 日的净值为
+              2.4945，最大回撤为
+              13.42%。平台未扣产品费、未计逆回购收益，和正式回测分开核算。
+            </p>
+            <a
+              class="link"
+              href="https://choiceweb.eastmoney.com/choicernportfolio/PortfolioInfoPage?market=A&amp;portfolioId=100000017510601&amp;nickName=%E8%82%A1%E5%8F%8B0X781m0383"
+              target="_blank"
+              rel="noopener"
+              >打开东方财富公开组合 ↗</a
+            >
+          </div>
+          <div>
+            <h3>雪球　建仓后跟踪</h3>
+            <p>
+              公开组合 ZH3696342 于 2026 年 12 月 16 日按当月名单建仓，20
+              只股票各配置 4%。截至 12 月 18 日，净值为 0.9967，累计收益
+              −0.33%。观察期较短，不作年化，也不与历史曲线拼接。
+            </p>
+            <a
+              class="link"
+              href="https://xueqiu.com/P/ZH3696342"
+              target="_blank"
+              rel="noopener"
+              >打开雪球公开组合 ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section id="files">
+        <h2>研究资料</h2>
+        <p>
+          暨南大学《量化交易技术理论与实践》期末项目。下载原始净值和月度结果，或从历史宽池重新运行选股与回测。
+        </p>
+        <div class="actions">
+          <a download href="nav.csv">四组日净值 ↓</a
+          ><a download href="monthly.csv">月度收益明细 ↓</a
+          ><a
+            href="https://github.com/Gaoyu77/shanghai-value-quant"
+            target="_blank"
+            rel="noopener"
+            >GitHub 复现代码 ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <b>沪市价值优选策略</b>
+        <p>
+          数据来自课题组历史模拟账本、沪深 300
+          价格指数及平台公开组合。仅用于课程研究与展示，历史结果不代表未来表现，不构成投资建议。
+        </p>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="charts.js"></script>
+  </body>
+</html>
